@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BritCoach – English Agent</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BritCoach">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🇬🇧 BritCoach</h1>
+    <p>Your British English speaking coach</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Lesson</h2>
+      <select id="lessonPicker">
+        <option value="greetings">Greetings</option>
+        <option value="pronouns">Pronouns</option>
+        <option value="toBe">Verb “to be”</option>
+        <option value="vocabDaily">Daily vocabulary</option>
+      </select>
+      <button id="startBtn">Start</button>
+    </section>
+
+    <section class="card">
+      <h2>Prompt</h2>
+      <div id="prompt">Press “Start”.</div>
+      <div class="controls">
+        <button id="speakBtn">🔊 Speak</button>
+        <button id="nextBtn">➡️ Next</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Your Answer</h2>
+      <div class="input-row">
+        <textarea id="answer" rows="2" placeholder="Say it in English…"></textarea>
+        <div class="voice-controls">
+          <button id="recBtn">🎙️</button>
+          <small id="recStatus">mic off</small>
+        </div>
+      </div>
+      <button id="checkBtn">Check</button>
+      <div id="feedback"></div>
+    </section>
+
+    <section class="card">
+      <h2>Settings</h2>
+      <label><input type="checkbox" id="britSpelling" checked> Use British spelling (favourite, colour)</label><br>
+      <label>Voice rate <input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="0.95"></label>
+      <details>
+        <summary>Optional: OpenAI API (for smarter feedback)</summary>
+        <label>API key <input id="apiKey" type="password" placeholder="sk-..."></label>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <button id="installBtn" hidden>Add to Home Screen</button>
+    <span id="installHint">Install this app: Share → Add to Home Screen</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
